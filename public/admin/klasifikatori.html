@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klasifikatori - TradeLog</title>
+<link rel="icon" href="../assets/img/ikona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-lapa="klasifikatori" data-loma="administrators">
+<main id="saturs" class="saturs">
+  <div class="lapas-galva">
+    <div>
+      <h1>Klasifikatori</h1>
+      <p>Vērtību, kas jau izmantota, nevar dzēst - to var tikai padarīt neaktīvu. Neaktīvas vērtības netiek piedāvātas jaunos ierakstos.</p>
+    </div>
+  </div>
+  <div class="cilnes" role="tablist" aria-label="Klasifikatori">
+    <button type="button" role="tab" id="c-instr" aria-controls="p-instr" aria-selected="true">Instrumenti</button>
+    <button type="button" role="tab" id="c-veidi" aria-controls="p-veidi" aria-selected="false" tabindex="-1">Instrumentu veidi</button>
+    <button type="button" role="tab" id="c-emoc" aria-controls="p-emoc" aria-selected="false" tabindex="-1">Emocionālie stāvokļi</button>
+  </div>
+  <section role="tabpanel" id="p-instr" aria-labelledby="c-instr">
+    <div class="formas-darbibas atstarpe-apaksa"><button type="button" class="poga poga-galvena" data-pievienot="instrumenti">Pievienot instrumentu</button></div>
+    <div id="instrumentu-tabula"></div>
+  </section>
+  <section role="tabpanel" id="p-veidi" aria-labelledby="c-veidi" hidden>
+    <div class="formas-darbibas atstarpe-apaksa"><button type="button" class="poga poga-galvena" data-pievienot="instrumentuVeidi">Pievienot veidu</button></div>
+    <div id="veidu-tabula"></div>
+  </section>
+  <section role="tabpanel" id="p-emoc" aria-labelledby="c-emoc" hidden>
+    <div class="formas-darbibas atstarpe-apaksa"><button type="button" class="poga poga-galvena" data-pievienot="emocijas">Pievienot stāvokli</button></div>
+    <div id="emociju-tabula"></div>
+  </section>
+</main>
+
+<script src="../assets/js/kopejais.js"></script>
+<script src="../assets/js/aprekini.js"></script>
+<script src="../assets/js/dati.js"></script>
+<script src="../assets/js/validacija.js"></script>
+<script src="../assets/js/moduli/administresana.js"></script>
+</body>
+</html>

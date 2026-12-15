@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stratēģijas - TradeLog</title>
+<link rel="icon" href="../assets/img/ikona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-lapa="strategijas" data-loma="tirgotajs">
+<main id="saturs" class="saturs">
+  <div class="lapas-galva">
+    <div>
+      <h1>Stratēģijas</h1>
+      <p>Darījuma formā stratēģiju izvēlas no šī saraksta, tāpēc vienai stratēģijai nerodas dažādi nosaukumi.</p>
+    </div>
+  </div>
+  <div class="panelis">
+    <form id="strategijas-forma" class="forma" method="post" action="strategija.php" novalidate>
+      <input type="hidden" name="csrf_token" value="">
+      <div class="lauku-rinda lidz-apaksai">
+        <div class="lauks">
+          <label for="nosaukums">Jaunas stratēģijas nosaukums<span class="obligats" aria-hidden="true">*</span></label>
+          <input id="nosaukums" name="nosaukums" type="text" maxlength="50" required placeholder="Piemēram, Atvēršanas diapazona pārrāvums">
+        </div>
+        <div><button type="submit" class="poga poga-galvena">Pievienot stratēģiju</button></div>
+      </div>
+    </form>
+  </div>
+  <div class="sadala" id="strategiju-saraksts"></div>
+</main>
+
+<script src="../assets/js/kopejais.js"></script>
+<script src="../assets/js/aprekini.js"></script>
+<script src="../assets/js/dati.js"></script>
+<script src="../assets/js/moduli/strategijas.js"></script>
+</body>
+</html>

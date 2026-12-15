@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mans konts - TradeLog</title>
+<link rel="icon" href="assets/img/ikona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-lapa="konts" data-loma="visi">
+<main id="saturs" class="saturs">
+  <div class="lapas-galva">
+    <div>
+      <h1>Mans konts</h1>
+      <p><span id="konta-loma"></span>, reģistrēts <span id="konta-registrets"></span></p>
+    </div>
+  </div>
+
+  <div class="konta-sadalas">
+    <section class="panelis" aria-labelledby="profils-v">
+      <div class="panela-galva"><h2 id="profils-v">Profils</h2></div>
+      <form id="profila-forma" class="forma" method="post" action="konts.php" novalidate>
+        <input type="hidden" name="csrf_token" value="">
+        <div class="lauku-rinda">
+          <div class="lauks"><label for="vards">Vārds<span class="obligats" aria-hidden="true">*</span></label><input id="vards" name="vards" type="text" autocomplete="name" maxlength="50" required></div>
+          <div class="lauks"><label for="epasts">E-pasts<span class="obligats" aria-hidden="true">*</span></label><input id="epasts" name="epasts" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="formas-darbibas"><button type="submit" class="poga poga-galvena">Saglabāt profilu</button></div>
+      </form>
+    </section>
+
+    <section class="panelis" aria-labelledby="parole-v">
+      <div class="panela-galva"><h2 id="parole-v">Paroles maiņa</h2></div>
+      <form id="paroles-forma" class="forma" method="post" action="parole.php" novalidate>
+        <input type="hidden" name="csrf_token" value="">
+        <div class="lauks"><label for="pasreizeja_parole">Pašreizējā parole<span class="obligats" aria-hidden="true">*</span></label><input id="pasreizeja_parole" name="pasreizeja_parole" type="password" autocomplete="current-password" required></div>
+        <div class="lauku-rinda">
+          <div class="lauks"><label for="jauna_parole">Jaunā parole<span class="obligats" aria-hidden="true">*</span></label><input id="jauna_parole" name="jauna_parole" type="password" autocomplete="new-password" required>
+            <span class="palidziba">Vismaz 8 rakstzīmes, burti un cipari.</span></div>
+          <div class="lauks"><label for="jaunas_paroles_apstiprinajums">Jaunā parole vēlreiz<span class="obligats" aria-hidden="true">*</span></label><input id="jaunas_paroles_apstiprinajums" name="jaunas_paroles_apstiprinajums" type="password" autocomplete="new-password" required></div>
+        </div>
+        <div class="formas-darbibas"><button type="submit" class="poga poga-galvena">Mainīt paroli</button></div>
+      </form>
+    </section>
+
+    <section class="panelis" aria-labelledby="valuta-v" data-tikai-tirgotajam hidden>
+      <div class="panela-galva"><h2 id="valuta-v">Konta valūta</h2></div>
+      <form id="valutas-forma" class="forma" method="post" action="valuta.php" novalidate>
+        <input type="hidden" name="csrf_token" value="">
+        <div class="lauks">
+          <label for="valuta">Valūta</label>
+          <select id="valuta" name="valuta">
+            <option value="EUR">EUR - eiro</option>
+            <option value="USD">USD - ASV dolārs</option>
+            <option value="GBP">GBP - Lielbritānijas mārciņa</option>
+          </select>
+          <span class="palidziba">Lietotne neveic valūtu konvertāciju. Cenas, komisiju un punkta vērtību norādi šajā valūtā.</span>
+        </div>
+        <div class="formas-darbibas"><button type="submit" class="poga poga-galvena">Saglabāt valūtu</button></div>
+      </form>
+    </section>
+
+    <section class="panelis" aria-labelledby="dati-v" data-tikai-tirgotajam hidden>
+      <div class="panela-galva"><h2 id="dati-v">Mani dati</h2></div>
+      <p class="blavs">Lejupielādē visus savus darījumus CSV failā. Failu var atvērt Excel vai importēt atpakaļ.</p>
+      <div class="formas-darbibas"><button type="button" class="poga" id="eksportet-visus">Lejupielādēt darījumus (CSV)</button></div>
+    </section>
+
+    <section class="panelis bistama-zona" aria-labelledby="dzest-v">
+      <div class="panela-galva"><h2 id="dzest-v">Dzēst kontu</h2></div>
+      <p class="blavs" id="dzesanas-teksts">Dzēšot kontu, tiek neatgriezeniski dzēsti visi tavi dati.</p>
+      <div class="formas-darbibas"><button type="button" class="poga poga-bistama" id="dzest-kontu">Dzēst kontu</button></div>
+    </section>
+  </div>
+</main>
+
+<script src="assets/js/kopejais.js"></script>
+<script src="assets/js/aprekini.js"></script>
+<script src="assets/js/dati.js"></script>
+<script src="assets/js/validacija.js"></script>
+<script src="assets/js/moduli/darijumi.js"></script>
+<script src="assets/js/moduli/autentifikacija.js"></script>
+</body>
+</html>

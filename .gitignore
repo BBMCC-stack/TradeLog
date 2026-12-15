@@ -1,0 +1,14 @@
+# Konfigurācija ar DB paroli netiek glabāta Git (UZT-03)
+config.php
+config.local.php
+.env
+
+# Augšupielādētie ekrānuzņēmumi un rezerves kopijas
+uploads/
+backups/
+
+# Sistēmas faili
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

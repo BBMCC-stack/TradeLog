@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lietotāji - TradeLog</title>
+<link rel="icon" href="../assets/img/ikona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-lapa="lietotaji" data-loma="administrators">
+<main id="saturs" class="saturs">
+  <div class="lapas-galva">
+    <div>
+      <h1>Lietotāji</h1>
+      <p id="lietotaju-skaits"></p>
+    </div>
+    <div class="darbibas">
+      <button type="button" class="poga poga-galvena" id="izveidot-lietotaju">Izveidot lietotāju</button>
+    </div>
+  </div>
+  <div class="filtri">
+    <div class="lauks">
+      <label for="meklet-lietotaju">Meklēt</label>
+      <input id="meklet-lietotaju" type="search" placeholder="Vārds vai e-pasts">
+    </div>
+  </div>
+  <div id="lietotaji"></div>
+</main>
+
+<script src="../assets/js/kopejais.js"></script>
+<script src="../assets/js/aprekini.js"></script>
+<script src="../assets/js/dati.js"></script>
+<script src="../assets/js/validacija.js"></script>
+<script src="../assets/js/moduli/administresana.js"></script>
+</body>
+</html>

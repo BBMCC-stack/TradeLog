@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jauns darījums - TradeLog</title>
+<link rel="icon" href="../assets/img/ikona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-lapa="darijums-forma" data-loma="tirgotajs">
+<main id="saturs" class="saturs">
+  <div class="lapas-galva">
+    <div>
+      <a class="atpakal" href="darijumi.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Darījumi</a>
+      <h1 id="formas-virsraksts">Jauns darījums</h1>
+      <p id="formas-apraksts">Obligātie lauki atzīmēti ar <span class="obligats">*</span>. Peļņa vai zaudējumi tiek aprēķināti automātiski.</p>
+    </div>
+  </div>
+
+  <form id="darijuma-forma" class="darijuma-izkartojums" method="post" action="darijums-saglabat.php" enctype="multipart/form-data" novalidate>
+    <input type="hidden" name="csrf_token" value="">
+    <div class="forma">
+      <fieldset class="formas-sadala">
+        <legend>Instruments un virziens</legend>
+        <div class="lauku-rinda">
+          <div class="lauks" data-lauks="instruments">
+            <label for="instruments">Instruments<span class="obligats" aria-hidden="true">*</span></label>
+            <input id="instruments" name="instruments" type="text" list="instrumentu-saraksts" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="instrumenta-info">
+            <datalist id="instrumentu-saraksts"></datalist>
+            <span class="instrumenta-info" id="instrumenta-info"></span>
+          </div>
+          <fieldset class="lauks" data-lauks="virziens">
+            <legend>Virziens<span class="obligats" aria-hidden="true">*</span></legend>
+            <div class="segmenti virziens">
+              <label><input type="radio" name="virziens" value="pirkums" required>Pirkšana (long)</label>
+              <label><input type="radio" name="virziens" value="pardosana">Pārdošana (short)</label>
+            </div>
+          </fieldset>
+        </div>
+        <div id="jauns-instruments" class="lauku-rinda" hidden>
+          <div class="lauks" data-lauks="punkta_vertiba">
+            <label for="punkta_vertiba">Jaunā instrumenta punkta vērtība<span class="obligats" aria-hidden="true">*</span></label>
+            <input id="punkta_vertiba" name="punkta_vertiba" type="text" inputmode="decimal" value="1" autocomplete="off">
+            <span class="palidziba">Futures: cik konta valūtā ir viena punkta kustība vienam kontraktam (ES = 50, MES = 5). Akcijām un kriptovalūtām 1.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="formas-sadala">
+        <legend>Ieeja</legend>
+        <fieldset class="lauks" data-lauks="ieeja">
+          <legend>Ieejas datums un laiks<span class="obligats" aria-hidden="true">*</span></legend>
+          <div class="datums-laiks">
+            <input name="ieejas_datums" type="text" inputmode="numeric" placeholder="dd.mm.gggg" autocomplete="off" aria-label="Ieejas datums" required data-datums>
+            <input name="ieejas_laiks" type="text" inputmode="numeric" placeholder="hh:mm" autocomplete="off" aria-label="Ieejas laiks" required data-laiks>
+            <button type="button" class="poga" data-tagad="ieejas">Tagad</button>
+          </div>
+        </fieldset>
+        <div class="lauku-rinda atstarpe-augsa">
+          <div class="lauks">
+          <label for="ieejas_cena">Ieejas cena<span class="obligats" aria-hidden="true">*</span></label>
+          <input id="ieejas_cena" name="ieejas_cena" type="text" inputmode="decimal" autocomplete="off" required>
+          
+        </div>
+          <div class="lauks">
+          <label for="apjoms">Apjoms<span class="obligats" aria-hidden="true">*</span></label>
+          <input id="apjoms" name="apjoms" type="text" inputmode="decimal" autocomplete="off" required>
+          <span class="palidziba">Kontraktu, akciju vai vienību skaits</span>
+        </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="formas-sadala">
+        <legend>Izeja</legend>
+        <p class="palidziba atstarpe-apaksa">Atstāj tukšu, ja darījums vēl ir atvērts.</p>
+        <fieldset class="lauks" data-lauks="izeja">
+          <legend>Izejas datums un laiks</legend>
+          <div class="datums-laiks">
+            <input name="izejas_datums" type="text" inputmode="numeric" placeholder="dd.mm.gggg" autocomplete="off" aria-label="Izejas datums" data-datums>
+            <input name="izejas_laiks" type="text" inputmode="numeric" placeholder="hh:mm" autocomplete="off" aria-label="Izejas laiks" data-laiks>
+            <button type="button" class="poga" data-tagad="izejas">Tagad</button>
+          </div>
+        </fieldset>
+        <div class="lauku-rinda atstarpe-augsa">
+          <div class="lauks">
+          <label for="izejas_cena">Izejas cena</label>
+          <input id="izejas_cena" name="izejas_cena" type="text" inputmode="decimal" autocomplete="off">
+          
+        </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="formas-sadala">
+        <legend>Risks un izmaksas</legend>
+        <div class="lauku-rinda">
+          <div class="lauks">
+          <label for="stop_loss">Stop-loss cena</label>
+          <input id="stop_loss" name="stop_loss" type="text" inputmode="decimal" autocomplete="off">
+          
+        </div>
+          <div class="lauks">
+          <label for="take_profit">Take-profit cena</label>
+          <input id="take_profit" name="take_profit" type="text" inputmode="decimal" autocomplete="off">
+          
+        </div>
+          <div class="lauks">
+          <label for="komisija">Komisija</label>
+          <input id="komisija" name="komisija" type="text" inputmode="decimal" autocomplete="off">
+          <span class="palidziba">Kopā par darījumu, noklusējumā 0</span>
+        </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="formas-sadala">
+        <legend>Analīze</legend>
+        <div class="lauku-rinda">
+          <div class="lauks">
+            <label for="strategija_id">Stratēģija<span class="obligats" aria-hidden="true">*</span></label>
+            <select id="strategija_id" name="strategija_id" required></select>
+            <a class="palidziba" href="strategijas.html">Pārvaldīt stratēģijas</a>
+          </div>
+          <div class="lauks">
+            <label for="emocionalais_stavoklis_id">Emocionālais stāvoklis</label>
+            <select id="emocionalais_stavoklis_id" name="emocionalais_stavoklis_id"></select>
+          </div>
+        </div>
+        <div class="lauks atstarpe-augsa">
+          <label for="piezimes">Piezīmes</label>
+          <textarea id="piezimes" name="piezimes" rows="4" placeholder="Kāpēc ieeji, kas notika, ko darītu citādi"></textarea>
+        </div>
+        <div class="lauks atstarpe-augsa" data-lauks="ekranuznemums">
+          <label for="ekranuznemums">Ekrānuzņēmums</label>
+          <div class="faila-lauks">
+            <input id="ekranuznemums" name="ekranuznemums" type="file" accept="image/png,image/jpeg" aria-describedby="attela-limits">
+            <span class="palidziba" id="attela-limits">PNG vai JPG, līdz 5 MB.</span>
+            <div class="faila-prieksskats" id="attela-prieksskats" hidden></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="formas-darbibas">
+        <button type="submit" class="poga poga-galvena" id="saglabat-poga">Saglabāt darījumu</button>
+        <a class="poga poga-klusa" id="atcelt" href="darijumi.html">Atcelt</a>
+      </div>
+    </div>
+
+    <aside class="aprekins" aria-labelledby="ap-virsraksts">
+      <div class="aprekins-galva">
+        <h2 id="ap-virsraksts">Aprēķins</h2>
+        <span id="ap-statuss" class="zetons zetons-atverts">Atvērts</span>
+      </div>
+      <div class="aprekins-pl">
+        <span class="blavs mazs">Peļņa vai zaudējumi</span>
+        <div id="ap-summa" class="summa neitrals" aria-live="polite">-</div>
+      </div>
+      <p class="formula" id="ap-formula"></p>
+      <dl class="aprekina-rindas">
+        <div><dt>Risk/reward</dt><dd id="ap-rr">-</dd></div>
+        <div><dt>Punkta vērtība</dt><dd id="ap-punkts">-</dd></div>
+      </dl>
+    </aside>
+  </form>
+</main>
+
+<script src="../assets/js/kopejais.js"></script>
+<script src="../assets/js/aprekini.js"></script>
+<script src="../assets/js/dati.js"></script>
+<script src="../assets/js/validacija.js"></script>
+<script src="../assets/js/moduli/darijumi.js"></script>
+</body>
+</html>

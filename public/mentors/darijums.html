@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darījums - TradeLog</title>
+<link rel="icon" href="../assets/img/ikona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-lapa="darijums" data-loma="mentors" data-izvelne="tirgotaji">
+<main id="saturs" class="saturs">
+  <a class="atpakal" id="atpakal" href="tirgotaji.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span id="atpakal-teksts">Mani tirgotāji</span></a>
+  <div class="skatisanas-josla"><strong>Skatīšanās režīms</strong><span>Tirgotājs: <span id="skatisanas-tirgotajs"></span>. Datus mainīt nevar, bet vari pievienot komentāru.</span></div>
+  <section class="panelis darijuma-kopsavilkums" aria-labelledby="d-virsraksts">
+    <div>
+      <h1 id="d-virsraksts">Darījums</h1>
+      <p class="blavs" id="d-laiks"></p>
+    </div>
+    <div class="summa-vieta"><span class="blavs mazs">Peļņa vai zaudējumi</span><div class="summa" id="d-summa"></div></div>
+    <p class="formula" id="d-formula"></p>
+  </section>
+  
+
+  <section class="sadala" aria-labelledby="dati-v">
+    <h2 id="dati-v">Darījuma dati</h2>
+    <dl class="dati-rezgis" id="d-dati"></dl>
+  </section>
+
+  <div class="rezgis-2 sadala">
+    <section class="panelis" aria-labelledby="piez-v">
+      <div class="panela-galva"><h2 id="piez-v">Piezīmes</h2></div>
+      <div id="d-piezimes"></div>
+    </section>
+    <section class="panelis" aria-labelledby="att-v">
+      <div class="panela-galva"><h2 id="att-v">Ekrānuzņēmums</h2></div>
+      <div id="d-attels"></div>
+    </section>
+  </div>
+
+  <section class="panelis sadala" id="komentari" aria-labelledby="kom-v">
+    <div class="panela-galva"><h2 id="kom-v">Komentāri <span class="blavs" data-skaits></span></h2></div>
+    <div class="komentari" data-saraksts></div>
+    <form class="forma atstarpe-augsa" method="post" action="komentars.php" novalidate>
+      <input type="hidden" name="csrf_token" value="">
+      <div class="lauks">
+        <label for="komentars">Tavs komentārs</label>
+        <textarea id="komentars" name="teksts" rows="3" maxlength="1000"></textarea>
+      </div>
+      <div class="formas-darbibas"><button type="submit" class="poga poga-galvena">Pievienot komentāru</button></div>
+    </form>
+  </section>
+</main>
+
+<script src="../assets/js/kopejais.js"></script>
+<script src="../assets/js/aprekini.js"></script>
+<script src="../assets/js/dati.js"></script>
+<script src="../assets/js/moduli/darijumi.js"></script>
+</body>
+</html>

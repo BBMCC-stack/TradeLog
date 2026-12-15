@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentora piekļuve - TradeLog</title>
+<link rel="icon" href="../assets/img/ikona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-lapa="mentori" data-loma="tirgotajs">
+<main id="saturs" class="saturs">
+  <div class="lapas-galva">
+    <div>
+      <h1>Mentora piekļuve</h1>
+      <p>Mentors redz tavus darījumus un pārskatus tikai skatīšanās režīmā un var pievienot komentārus.</p>
+    </div>
+  </div>
+  <div class="panelis">
+    <form id="piekluves-forma" class="forma" method="post" action="mentors-pieskirt.php" novalidate>
+      <input type="hidden" name="csrf_token" value="">
+      <div class="lauku-rinda lidz-apaksai">
+        <div class="lauks">
+          <label for="mentora-epasts">Mentora e-pasts<span class="obligats" aria-hidden="true">*</span></label>
+          <input id="mentora-epasts" name="epasts" type="email" autocomplete="off" required placeholder="mentors@epasts.lv">
+        </div>
+        <div><button type="submit" class="poga poga-galvena">Piešķirt piekļuvi</button></div>
+      </div>
+    </form>
+  </div>
+  <section class="sadala" aria-labelledby="mentori-v">
+    <h2 id="mentori-v">Mentori ar piekļuvi</h2>
+    <div id="mentoru-saraksts"></div>
+  </section>
+</main>
+
+<script src="../assets/js/kopejais.js"></script>
+<script src="../assets/js/aprekini.js"></script>
+<script src="../assets/js/dati.js"></script>
+<script src="../assets/js/validacija.js"></script>
+<script src="../assets/js/moduli/mentori.js"></script>
+</body>
+</html>

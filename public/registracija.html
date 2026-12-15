@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reģistrācija - TradeLog</title>
+<link rel="icon" href="assets/img/ikona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="publiska" data-lapa="registracija" data-loma="publiska">
+<aside class="publiska-mala">
+  <a class="logo" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="1" y="1" width="30" height="30" rx="8" fill="#1d2733" stroke="#405066"/>
+      <path d="M9 22V12M16 24V8M23 20v-6" stroke="#8fa8ff" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M7 17h4M14 13h4M21 17h4" stroke="#e6ebf2" stroke-width="2" stroke-linecap="round"/>
+    </svg><span>TradeLog</span></a>
+  <div class="apraksts">
+    <h2>Katrs darījums vienā žurnālā</h2>
+    <p>Ievadi darījumu minūtes laikā. Peļņa vai zaudējumi, win rate un risk/reward tiek aprēķināti automātiski, un mentors redz tos pašus skaitļus, ko tu.</p>
+    <div class="zurnala-lapa" aria-hidden="true">
+      <div><span class="blavs">16:42</span><span>ES pirkšana</span><span class="skaitlis pelna">+612,50</span></div>
+      <div><span class="blavs">17:15</span><span>MNQ pārdošana</span><span class="skaitlis zaudejumi">-84,48</span></div>
+      <div><span class="blavs">18:03</span><span>CL pirkšana</span><span class="skaitlis pelna">+295,70</span></div>
+      <div><span class="blavs">19:30</span><span>GC pirkšana</span><span class="zetons zetons-atverts">Atvērts</span></div>
+    </div>
+  </div>
+  <p class="blavs mazs">Kvalifikācijas darbs, Jelgavas tehnikums</p>
+</aside>
+
+<main id="saturs" class="publiska-forma">
+  <div class="karte">
+    <h1>Izveidot kontu</h1>
+    <p class="ievads">Obligātie lauki atzīmēti ar <span class="obligats">*</span>.</p>
+    <div id="pazinojumi" class="pazinojumu-vieta"></div>
+    <form id="registracijas-forma" class="forma" method="post" action="registreties.php" novalidate>
+      <input type="hidden" name="csrf_token" value="">
+      <div class="lauks">
+        <label for="vards">Vārds<span class="obligats" aria-hidden="true">*</span></label>
+        <input id="vards" name="vards" type="text" autocomplete="name" maxlength="50" required>
+      </div>
+      <div class="lauks">
+        <label for="epasts">E-pasts<span class="obligats" aria-hidden="true">*</span></label>
+        <input id="epasts" name="epasts" type="email" autocomplete="email" required>
+      </div>
+      <div class="lauks">
+        <label for="parole">Parole<span class="obligats" aria-hidden="true">*</span></label>
+        <input id="parole" name="parole" type="password" autocomplete="new-password" required aria-describedby="paroles-noteikumi">
+        <span class="palidziba" id="paroles-noteikumi">Vismaz 8 rakstzīmes, jāsatur gan burti, gan cipari.</span>
+      </div>
+      <div class="lauks">
+        <label for="paroles_apstiprinajums">Parole vēlreiz<span class="obligats" aria-hidden="true">*</span></label>
+        <input id="paroles_apstiprinajums" name="paroles_apstiprinajums" type="password" autocomplete="new-password" required>
+      </div>
+      <fieldset class="lauks" data-lauks="loma">
+        <legend>Loma<span class="obligats" aria-hidden="true">*</span></legend>
+        <div class="segmenti">
+          <label><input type="radio" name="loma" value="tirgotajs" required>Tirgotājs</label>
+          <label><input type="radio" name="loma" value="mentors">Mentors</label>
+        </div>
+        <span class="palidziba">Tirgotājs ievada savus darījumus. Mentors skatās un komentē to tirgotāju darījumus, kuri viņam piešķir piekļuvi.</span>
+      </fieldset>
+      <div class="lauks" data-lauks="privatums">
+        <label class="izveles-rutina">
+          <input type="checkbox" name="privatums" value="1" required>
+          <span>Esmu iepazinies ar <a href="privatuma-politika.html" target="_blank" rel="noopener">privātuma politiku</a><span class="obligats" aria-hidden="true">*</span></span>
+        </label>
+      </div>
+      <button type="submit" class="poga poga-galvena">Izveidot kontu</button>
+    </form>
+    <p class="apaksa">Jau ir konts? <a href="index.html">Pieslēgties</a></p>
+  </div>
+</main>
+
+<script src="assets/js/kopejais.js"></script>
+<script src="assets/js/aprekini.js"></script>
+<script src="assets/js/dati.js"></script>
+<script src="assets/js/validacija.js"></script>
+<script src="assets/js/moduli/autentifikacija.js"></script>
+</body>
+</html>

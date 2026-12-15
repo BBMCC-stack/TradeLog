@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darbību žurnāls - TradeLog</title>
+<link rel="icon" href="../assets/img/ikona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-lapa="zurnals" data-loma="administrators">
+<main id="saturs" class="saturs">
+  <div class="lapas-galva">
+    <div>
+      <h1>Darbību žurnāls</h1>
+      <p>Visas administratoru darbības ar laiku un aprakstu.</p>
+    </div>
+  </div>
+  <form id="zurnala-filtri" class="filtri" aria-label="Filtri" novalidate>
+    <div class="lauks"><label for="z-no">No</label><input id="z-no" name="no" type="text" inputmode="numeric" placeholder="dd.mm.gggg" autocomplete="off"></div>
+    <div class="lauks"><label for="z-lidz">Līdz</label><input id="z-lidz" name="lidz" type="text" inputmode="numeric" placeholder="dd.mm.gggg" autocomplete="off"></div>
+    <div class="lauks"><label for="z-darbiba">Darbība</label><select id="z-darbiba" name="darbiba"></select></div>
+  </form>
+  <div id="zurnals"></div>
+</main>
+
+<script src="../assets/js/kopejais.js"></script>
+<script src="../assets/js/aprekini.js"></script>
+<script src="../assets/js/dati.js"></script>
+<script src="../assets/js/validacija.js"></script>
+<script src="../assets/js/moduli/administresana.js"></script>
+</body>
+</html>

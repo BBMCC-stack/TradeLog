@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iestatījumi - TradeLog</title>
+<link rel="icon" href="../assets/img/ikona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-lapa="iestatijumi" data-loma="administrators">
+<main id="saturs" class="saturs">
+  <div class="lapas-galva">
+    <div>
+      <h1>Iestatījumi</h1>
+      <p>Visas izmaiņas tiek ierakstītas darbību žurnālā.</p>
+    </div>
+  </div>
+  <form id="iestatijumu-forma" class="forma saurs-l" method="post" action="iestatijumi.php" novalidate>
+    <input type="hidden" name="csrf_token" value="">
+    <fieldset class="formas-sadala">
+      <legend>Faili</legend>
+      <div class="lauku-rinda">
+        <div class="lauks">
+          <label for="ekranuznemuma_max_mb">Maksimālais ekrānuzņēmuma izmērs<span class="obligats" aria-hidden="true">*</span></label>
+          <input id="ekranuznemuma_max_mb" name="ekranuznemuma_max_mb" type="text" inputmode="numeric" required>
+          <span class="palidziba">MB. Dokumentācijā 5 MB.</span>
+        </div>
+        <div class="lauks">
+          <label for="csv_max_mb">Maksimālais CSV faila izmērs<span class="obligats" aria-hidden="true">*</span></label>
+          <input id="csv_max_mb" name="csv_max_mb" type="text" inputmode="numeric" required>
+          <span class="palidziba">MB. Dokumentācijā 2 MB.</span>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset class="formas-sadala">
+      <legend>Drošība</legend>
+      <div class="lauku-rinda">
+        <div class="lauks">
+          <label for="sesijas_ilgums_min">Sesijas ilgums bez darbības<span class="obligats" aria-hidden="true">*</span></label>
+          <input id="sesijas_ilgums_min" name="sesijas_ilgums_min" type="text" inputmode="numeric" required>
+          <span class="palidziba">Minūtes. DRS-03: 30 min.</span>
+        </div>
+        <div class="lauks">
+          <label for="kludainie_meginajumi">Kļūdaini mēģinājumi līdz bloķēšanai<span class="obligats" aria-hidden="true">*</span></label>
+          <input id="kludainie_meginajumi" name="kludainie_meginajumi" type="text" inputmode="numeric" required>
+          <span class="palidziba">Reizes. DRS-04: 5.</span>
+        </div>
+        <div class="lauks">
+          <label for="blokesanas_ilgums_min">Bloķēšanas ilgums<span class="obligats" aria-hidden="true">*</span></label>
+          <input id="blokesanas_ilgums_min" name="blokesanas_ilgums_min" type="text" inputmode="numeric" required>
+          <span class="palidziba">Minūtes. DRS-04: 15 min.</span>
+        </div>
+      </div>
+    </fieldset>
+    <div class="formas-darbibas"><button type="submit" class="poga poga-galvena">Saglabāt iestatījumus</button></div>
+  </form>
+</main>
+
+<script src="../assets/js/kopejais.js"></script>
+<script src="../assets/js/aprekini.js"></script>
+<script src="../assets/js/dati.js"></script>
+<script src="../assets/js/validacija.js"></script>
+<script src="../assets/js/moduli/administresana.js"></script>
+</body>
+</html>

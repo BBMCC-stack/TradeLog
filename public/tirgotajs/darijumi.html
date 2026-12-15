@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darījumi - TradeLog</title>
+<link rel="icon" href="../assets/img/ikona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-lapa="darijumi" data-loma="tirgotajs">
+<main id="saturs" class="saturs">
+  <div class="lapas-galva">
+    <div>
+      <h1>Darījumi</h1>
+      <p id="skaits" aria-live="polite"></p>
+    </div>
+    <div class="darbibas">
+      <button type="button" class="poga" id="eksportet">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+        Eksportēt CSV
+      </button>
+    </div>
+  </div>
+  <form id="filtri" class="filtri" aria-label="Filtri" novalidate></form>
+  <div id="saraksts"></div>
+</main>
+
+<script src="../assets/js/kopejais.js"></script>
+<script src="../assets/js/aprekini.js"></script>
+<script src="../assets/js/dati.js"></script>
+<script src="../assets/js/moduli/darijumi.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imports no CSV - TradeLog</title>
+<link rel="icon" href="../assets/img/ikona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-lapa="imports" data-loma="tirgotajs">
+<main id="saturs" class="saturs">
+  <div class="lapas-galva">
+    <div>
+      <h1>Imports no CSV faila</h1>
+      <p>Ielādē vairākus darījumus vienlaikus no brokera platformas eksportēta faila.</p>
+    </div>
+  </div>
+
+  <ol class="soli" aria-label="Importa soļi">
+    <li aria-current="step">Fails</li>
+    <li>Kolonnas</li>
+    <li>Pārbaude</li>
+  </ol>
+
+  <section id="solis-1" aria-labelledby="s1-v">
+    <div class="panelis">
+      <h2 id="s1-v" class="slepts">1. solis: fails</h2>
+      <form id="faila-forma" class="forma" method="post" action="imports.php" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="csrf_token" value="">
+        <div class="lauks" data-lauks="fails">
+          <label for="fails">CSV fails<span class="obligats" aria-hidden="true">*</span></label>
+          <div class="faila-lauks">
+            <input id="fails" name="fails" type="file" accept=".csv,text/csv" required aria-describedby="csv-limits">
+            <span class="palidziba" id="csv-limits">CSV fails līdz 2 MB.</span>
+          </div>
+        </div>
+        <div class="palidziba">
+          <p>Prasības failam:</p>
+          <ul>
+            <li>pirmajā rindā ir kolonnu nosaukumi;</li>
+            <li>kolonnas atdalītas ar semikolu, komatu vai tabulāciju;</li>
+            <li>decimālais atdalītājs var būt punkts vai komats;</li>
+            <li>datumi formātā dd.mm.gggg vai gggg-mm-dd kopā ar laiku, piemēram, 27.10.2026 16:42.</li>
+          </ul>
+        </div>
+        <div class="formas-darbibas"><button type="submit" class="poga poga-galvena">Turpināt</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="solis-2" aria-labelledby="s2-v" hidden>
+    <form id="atbilstibas-forma" class="forma" novalidate>
+      <div class="panelis">
+        <div class="panela-galva">
+          <h2 id="s2-v">Norādi, kura kolonna atbilst kuram laukam</h2>
+          <p id="faila-info"></p>
+        </div>
+        <div class="tabulas-ietvars kartites">
+          <table class="tabula atbilstibas-tabula">
+            <caption class="slepts">Kolonnu atbilstība</caption>
+            <thead><tr><th scope="col">Lauks</th><th scope="col">Kolonna failā</th><th scope="col">Piemērs no 1. datu rindas</th></tr></thead>
+            <tbody id="atbilstibas-rindas"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panelis">
+        <div class="lauks saurs">
+          <label for="imp-strategija">Stratēģija importētajiem darījumiem<span class="obligats" aria-hidden="true">*</span></label>
+          <select id="imp-strategija" name="strategija_id" required></select>
+          <span class="palidziba">Stratēģiju katram darījumam vēlāk var mainīt, labojot darījumu.</span>
+        </div>
+      </div>
+      <div class="formas-darbibas">
+        <button type="submit" class="poga poga-galvena">Pārbaudīt rindas</button>
+        <button type="button" class="poga poga-klusa" id="atpakal-1">Izvēlēties citu failu</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="solis-3" aria-labelledby="s3-v" hidden>
+    <div class="panela-galva">
+      <h2 id="s3-v">Priekšskatījums</h2>
+      <p>Izlaistās rindas netiks saglabātas. Pārējās tiks importētas pēc apstiprinājuma.</p>
+    </div>
+    <div class="importa-kopsavilkums" id="parbaudes-kopsavilkums"></div>
+    <div id="prieksskats"></div>
+    <div class="formas-darbibas atstarpe-augsa">
+      <button type="button" class="poga poga-galvena" id="apstiprinat-importu">Importēt</button>
+      <button type="button" class="poga" id="atpakal-2">Mainīt kolonnas</button>
+      <button type="button" class="poga poga-klusa" id="atcelt-importu">Atcelt importu</button>
+    </div>
+  </section>
+
+  <section id="solis-4" aria-labelledby="rezultats-virsraksts" hidden>
+    <div class="panelis">
+      <h2 id="rezultats-virsraksts">Imports pabeigts</h2>
+      <div id="izlaistas" class="sadala"></div>
+      <div class="formas-darbibas sadala">
+        <a class="poga poga-galvena" href="darijumi.html">Skatīt darījumus</a>
+        <button type="button" class="poga" id="importet-vel">Importēt vēl vienu failu</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../assets/js/kopejais.js"></script>
+<script src="../assets/js/aprekini.js"></script>
+<script src="../assets/js/dati.js"></script>
+<script src="../assets/js/validacija.js"></script>
+<script src="../assets/js/moduli/darijumi.js"></script>
+<script src="../assets/js/moduli/imports.js"></script>
+</body>
+</html>
